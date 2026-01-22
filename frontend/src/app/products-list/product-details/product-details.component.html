@@ -1,0 +1,14 @@
+<div class="product-details" *ngIf="product">
+  <img [src]="getImageUrl()" [alt]="product.name" />
+  <h1>{{ product.name }}</h1>
+  <p>{{ product.desc }}</p>
+  <p class="product-price">Price: ${{ product.price | number:'1.2-2' }}</p>
+  <button class="btn btn-secondary" (click)="goBack()">← Back</button>
+</div>
+
+<div *ngIf="!product" class="empty-state">
+  <div class="spinner"></div>
+  <p>Loading product details...</p>
+</div>
+
+

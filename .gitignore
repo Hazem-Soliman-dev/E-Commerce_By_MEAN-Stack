@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+tmp/
+out-tsc/
+bazel-out/
+
+# IDE and editors
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+
+# Angular
+.angular/
+*.ngfactory.ts
+*.ngsummary.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Misc
+*.local
+.sass-cache/
+connect.lock
+libpeerconnection.log
+testem.log
+typings/
+
+# Uploaded images (keep folder structure)
+backend/images/*
+!backend/images/.gitkeep

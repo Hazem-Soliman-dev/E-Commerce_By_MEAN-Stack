@@ -1,0 +1,38 @@
+<header class="header">
+  <nav class="nav container">
+    <!-- Logo -->
+    <a routerLink="/home" class="logo">🛒 ShopHub</a>
+
+    <!-- Navigation Links -->
+    <ul class="nav-links">
+      <li><a routerLink="/home" routerLinkActive="active" class="nav-link">Home</a></li>
+      <li><a routerLink="/product" routerLinkActive="active" class="nav-link">Products</a></li>
+      <li *ngIf="isAdmin()"><a routerLink="/dashboard" routerLinkActive="active" class="nav-link">Dashboard</a></li>
+    </ul>
+
+    <!-- Actions -->
+    <div class="actions">
+      <!-- Cart -->
+      <a routerLink="/cart" class="cart-btn">
+        🛒 <span class="cart-count">{{ getCartCount() }}</span>
+      </a>
+
+      <!-- Theme Toggle -->
+      <button class="theme-toggle-btn" (click)="toggleTheme()" [attr.aria-label]="isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'">
+        {{ isDarkMode ? '☀️' : '🌙' }}
+      </button>
+
+      <!-- User Menu -->
+      <ng-container *ngIf="isLoggedIn(); else loginBtn">
+        <div class="user-menu">
+          <span class="user-greeting">Hi, {{ getUserName() }}</span>
+          <button class="btn btn-outline btn-sm" (click)="logout()">Logout</button>
+        </div>
+      </ng-container>
+      <ng-template #loginBtn>
+        <a routerLink="/login" class="btn btn-primary btn-sm">Login</a>
+      </ng-template>
+    </div>
+  </nav>
+</header>
+
